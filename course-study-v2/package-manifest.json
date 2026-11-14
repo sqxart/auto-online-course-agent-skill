@@ -6,11 +6,11 @@
   "files": [
     {
       "path": "SKILL.md",
-      "sha256": "e12fd09d69b16a6dcc3a32bafceb0d0a9b486fc5c69866d05dac362f0939e41e"
+      "sha256": "cca510483e4209170320b2a394585409027e79853248b31bac7a195db10a2821"
     },
     {
       "path": "README.md",
-      "sha256": "9208c3c65759520fce4bfd66353a2a75f86af4780df1006ce446ce572af8a698"
+      "sha256": "df8f8ffbd0eca5c6828f5694e251f075c1d9e807258837d447b75a7bc1e5863d"
     },
     {
       "path": "LICENSE",
@@ -33,20 +33,32 @@
       "sha256": "8c791a3457bd85315652815d89fda5aeba360e6e1cd16b1265b72741983587ea"
     },
     {
+      "path": "adapters/doubao.md",
+      "sha256": "26eb33c42130641e4e2e5133448ebd552567552ce0c49f9e2550ff4d78add762"
+    },
+    {
+      "path": "adapters/trae.md",
+      "sha256": "c72c239a04023644636934168e3f2ca9b419176c5afea2d995d2bb2ed624352a"
+    },
+    {
+      "path": "adapters/workbuddy.md",
+      "sha256": "28a83cd60196950b850b43b6be1c2d15469b885185561ac43e98fe68c7475587"
+    },
+    {
       "path": "adapters/zcode.md",
-      "sha256": "01fde293a740585f66c2b4f81be9b7239cc15ab355aca9263b3907c30e6f69e3"
+      "sha256": "aa76c324551a4f61c2543d861903226fec60d1edd9a7396d3182ad2f2bcffef9"
     },
     {
       "path": "references/chaoxing.md",
-      "sha256": "0a7462b58033ec0417af580eba21a12fea45c73a9948fecf9f4036897375d61c"
+      "sha256": "60afd0b4f14be32f5c7b9c29c7ffdee0e7444bbd298ef442f85846dbf1da97ae"
     },
     {
       "path": "references/codex-runtime.md",
-      "sha256": "359c2a0e043fcde2be8ddf63cab36a15edc93567b389df6e2cd4f21a192c34d4"
+      "sha256": "ee5fda0dc7259fe2be1b04a7ae5a4e3cce6bb5c1806cb35628726cc2765f2701"
     },
     {
       "path": "references/codex-troubleshooting.md",
-      "sha256": "cfd674545cf08b1576c20afbe8db6807be325049d992952b1f51ea79becf972f"
+      "sha256": "ddd4df332149c7b361e5fbc48b6dbf03072640d3747a7ab9e622cae46eaaa405"
     },
     {
       "path": "references/course-flow.md",
@@ -66,11 +78,11 @@
     },
     {
       "path": "references/icourse163.md",
-      "sha256": "21cbebf83437621c7dbaacca316a719524ce7ab6aa359b66bcae99923b02e8dd"
+      "sha256": "516dfe1650fa07251d94bd6cec1890f2932ea07a10334a15cefa7329327ec9ef"
     },
     {
       "path": "references/polymas.md",
-      "sha256": "c8baf42f881481a7bf6fee2a0890df43e25d95b2d902725ee6f52bea8444f1a8"
+      "sha256": "d20e76e52690c6bdb68d998c8bd0e9d34531120d96479a71c00c36e320d2e72f"
     },
     {
       "path": "references/rollback.md",
@@ -86,11 +98,15 @@
     },
     {
       "path": "references/validation.md",
-      "sha256": "6a67221deac4305354f0bbb2dd968bd18b252270fbfc507d929274fd9cb6429b"
+      "sha256": "3566632cc8ef08acce7bc444b001ebfb2ec1118412686813ffd92e6a6c233f89"
     },
     {
       "path": "scripts/browser_payload.py",
-      "sha256": "917fc002e3e567ff5c54d169016e235fa9dc8cbcb79fcd7b3235442fbf3aaa87"
+      "sha256": "1fd8f7758a9d648941d6754206979c64b1fa4bba5dfb0ebdfffadefaa90ceeb4"
+    },
+    {
+      "path": "scripts/build_merge_manifest.py",
+      "sha256": "40792370fed96afaab429744ee895b33a1ed2c2f4d9d0ea81a88da85607ee615"
     },
     {
       "path": "scripts/codex_mute_video.js",
@@ -129,16 +145,24 @@
       "sha256": "f5d0d82132c936e0c7b2979331fe24c60b5073e4fbe24a3538670c93b26d7975"
     },
     {
+      "path": "scripts/decode_batch.py",
+      "sha256": "7a26481a2ddc7be25413f366cae3b95e663b4e655e3fdf51113fab4054947ee4"
+    },
+    {
       "path": "scripts/delivery_gate.py",
       "sha256": "b28753e5de423a0cd9328eb9452bb9b543595bc1a3f571e64f199ba3e4354535"
     },
     {
       "path": "scripts/doctor.py",
-      "sha256": "ccfc29d1685cd2d8abc28ddf249ece4f6ad9d5623b9165141ae0d219cf1bab7c"
+      "sha256": "193cca892f21b8f6d27161ba3a69984c39f3fd4cf30596eeea66be30fe28d101"
     },
     {
       "path": "scripts/dsh_probe.py",
       "sha256": "32897b93d62c720158b8ec82df36e10e7a36dc76e7a065e14eb0e1fdc986bba3"
+    },
+    {
+      "path": "scripts/glyph_map.py",
+      "sha256": "e7ac32322dd43f157f62c1d0bacc9c2693f08d72e7633182171e41f09dc58af4"
     },
     {
       "path": "scripts/inspect_tasks.py",
@@ -147,6 +171,10 @@
     {
       "path": "scripts/keepalive.beacon.js",
       "sha256": "34d015eb0bf552080029a599cb7dc0accea4fb82c69bd30f39cd8fb6bae66a24"
+    },
+    {
+      "path": "scripts/merge_images.py",
+      "sha256": "bc0b4fb814bad399915cbc9246f49638e1f4ecaccc8fb554e5fc1b61cb2e7a43"
     },
     {
       "path": "scripts/ocr_guard.py",
@@ -166,7 +194,7 @@
     },
     {
       "path": "scripts/question_reader.py",
-      "sha256": "f1a0c9c96fa76f4fb85b623cb748c4dd03f075c82326f58c59906fcc9122470b"
+      "sha256": "dbbe4a223fa575b7241dcbcf1b9638803802a4206bc6f15ef94c052b202e69a7"
     },
     {
       "path": "scripts/quiz_ocr.py",
@@ -181,8 +209,16 @@
       "sha256": "096254f3d3c34fe194a5a11c5f4f90aa36afd34c9abc7dd28ee567e8ec12c521"
     },
     {
+      "path": "scripts/sync_context.py",
+      "sha256": "b5b0c6808389ea594f9fa3ca3e4b188ef209a1282b313fcf70404407bdc959d9"
+    },
+    {
       "path": "tests/test_browser_helpers.mjs",
       "sha256": "456fa083f7080841a1a93750bc9495cd61fec1f210701e6de2b9bb3fc9892bb6"
+    },
+    {
+      "path": "tests/test_browser_payload.py",
+      "sha256": "3e0feb8ca9223f10fd4c3e2049a3acf44adb42ecb9b9c373360ba03df4bd2567"
     },
     {
       "path": "tests/test_codex_mute_video.mjs",
@@ -221,6 +257,14 @@
       "sha256": "0431de46860dba7ad6192cb82261beb16812be00c21506a29120a0a59870360e"
     },
     {
+      "path": "tests/test_font_pipeline.py",
+      "sha256": "6da95e6f565364e338cd2a07d192841cb21cbe4453cde3431d26ca5d0ddf55a7"
+    },
+    {
+      "path": "tests/test_merge_images.py",
+      "sha256": "f80d4cd90d62ce59ccdcf1ce4d01d4aa903c023dbb13d49cf617adfac5ac0f9d"
+    },
+    {
       "path": "tests/test_ocr_guard.py",
       "sha256": "2c4076c1813913244be7ee83ffdcf3c3f11fbefe2457dc27f46b7bd8abf55024"
     },
@@ -234,7 +278,7 @@
     },
     {
       "path": "tests/test_question_reader.py",
-      "sha256": "b6560d37f2395ed3d8064957909263db47c6bb669f880f896dbd1b908cfcdfd5"
+      "sha256": "8d8514bc69d11c8a7b31a581aec324c2aac26cf5e0a14d6a83b401f3d3d9189d"
     },
     {
       "path": "tests/test_quiz_ocr.py",
@@ -247,6 +291,10 @@
     {
       "path": "tests/test_subtitle_evidence.py",
       "sha256": "afdd0ef70c0b8190cdb351f6015ac5a5bceceaa6d1bbe55d3ed977f3125bfc09"
+    },
+    {
+      "path": "tests/test_sync_context.py",
+      "sha256": "567a19be952828157516e482258f4e4cf00e8775c78ecf51569aafda615a8d61"
     },
     {
       "path": "tests/test_task_tools.py",

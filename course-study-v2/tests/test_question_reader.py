@@ -98,6 +98,30 @@ class ReaderTests(unittest.TestCase):
         self.assertTrue((self.output / question["stem"]["lines"][0]["image"]).is_file())
         self.assertEqual(list(self.output.glob("*.ttf")), [], "No normal/system fonts should be bundled into output")
 
+    def test_composite_emits_one_image_per_question(self):
+        code, summary = self.invoke(extra=("--composite", "per-question"))
+        self.assertEqual(code, 0, summary)
+        question = self.result()["questions"][0]
+        self.assertIn("composite", question)
+        composite = question["composite"]
+        self.assertTrue((self.output / composite["image"]).is_file())
+        self.assertEqual(composite["image"], "q-0001-composite.png")
+        # One header + stem lines + one option label per option + option lines.
+        expected_strips = 1 + len(question["stem"]["lines"]) + sum(
+            1 + len(option["content"]["lines"]) for option in question["options"])
+        self.assertEqual(composite["strip_count"], expected_strips)
+        from PIL import Image
+        with Image.open(self.output / composite["image"]) as opened:
+            self.assertEqual(opened.width, composite["width"])
+            self.assertEqual(opened.height, composite["height"])
+
+    def test_default_render_does_not_emit_composite(self):
+        code, summary = self.invoke()
+        self.assertEqual(code, 0, summary)
+        question = self.result()["questions"][0]
+        self.assertNotIn("composite", question)
+        self.assertEqual(list(self.output.glob("*-composite.png")), [])
+
     def missing_regular_glyph_fixture(self):
         from fontTools.ttLib import TTFont
         with TTFont(self.obfuscated) as font:

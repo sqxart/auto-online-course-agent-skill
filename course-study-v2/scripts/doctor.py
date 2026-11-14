@@ -33,6 +33,7 @@ def main():
                        for name in ('pymupdf', 'pypdf', 'reportlab')},
         'resources': {name: (root / name).is_file() for name in (
             'SKILL.md', 'adapters/zcode.md', 'adapters/codex.md', 'adapters/deepseek.md',
+            'adapters/doubao.md', 'adapters/workbuddy.md', 'adapters/trae.md',
             'references/chaoxing.md', 'references/homework-flow.md', 'references/course-flow.md',
             'scripts/dsh_probe.py')},
         'browser': {'checked': False, 'reason': 'Use the current harness supported tools; no live session was opened.'},

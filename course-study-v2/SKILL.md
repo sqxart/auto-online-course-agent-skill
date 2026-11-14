@@ -1,6 +1,6 @@
 ---
 name: course-study-v2
-description: 仅当用户明确选择 course-study-v2 或“新版课程助手”时使用。整合学习通、中国大学MOOC的网课续跑、任务巡检、读题与已授权测验，以及大学作业取题、解答、验算、PDF交付和存档；按ZCode、Codex或DeepSeek Harness当前工具选择操作方式。旧版技能继续独立使用。
+description: 仅当用户明确选择 course-study-v2 或“新版课程助手”时使用。整合学习通、中国大学MOOC的网课续跑、任务巡检、读题与已授权测验，以及大学作业取题、解答、验算、PDF交付和存档；按ZCode、Codex、DeepSeek Harness、豆包工作、WorkBuddy或Trae当前工具选择操作方式。旧版技能继续独立使用。
 ---
 
 # 新版课程助手
@@ -11,7 +11,10 @@ description: 仅当用户明确选择 course-study-v2 或“新版课程助手�
 ## 开始与路由
 
 1. 确认实际 harness 和可用工具：ZCode 读 [ZCode适配](adapters/zcode.md)，Codex 读
-   [Codex适配](adapters/codex.md)，DeepSeek Harness 读 [DeepSeek适配](adapters/deepseek.md)。
+   [Codex适配](adapters/codex.md)，DeepSeek Harness 读 [DeepSeek适配](adapters/deepseek.md)，
+   豆包工作桌面端读 [豆包适配](adapters/doubao.md)，WorkBuddy 读 [WorkBuddy适配](adapters/workbuddy.md)，
+   Trae 读 [Trae适配](adapters/trae.md)。
+   按当前会话实际加载的技能根判定宿主，不因磁盘上存在同名副本就假定已加载。
    以当前工具文档为准，不能仅因存在同名工具就假定接口相同。
    浏览器必须有可用、受支持的操作通道；缺少能力时按适配说明回退，不自行寻找隐藏调试接口。
 2. 确定本次平台、课程、账号别名、任务类型和已有授权。续跑先读本次状态、当前平台和现有进程，
@@ -41,7 +44,7 @@ description: 仅当用户明确选择 course-study-v2 或“新版课程助手�
 
 ## 可复用工具
 
-先运行 `python scripts/doctor.py` 确认实际解释器、可选依赖和资源。工具不是授权来源。
+先运行 `python -X utf8 scripts/doctor.py` 确认实际解释器、可选依赖和资源。工具不是授权来源。
 
 - [题面采集](scripts/collect_questions.js)：仅在当前工具允许页面脚本时，在已打开且已授权的题目帧读取DOM和内嵌字体。
 - [离线读题](scripts/question_reader.py)：`doctor` / `render` / `ocr`；见 `--help`，只输出题面及复核材料。
@@ -62,7 +65,9 @@ description: 仅当用户明确选择 course-study-v2 或“新版课程助手�
 ## 验收与回退
 
 本次交付前分别说明：平台已确认什么、文件工具验证了什么、尚有哪些内容待人工或实战核对。
-安装副本与源码是否一致用 `scripts/dsh_probe.py` 核对；缺少受支持浏览器通道时写明缺口和需要启用的能力，不宣称实战通过。
+安装副本与源码是否一致用 `scripts/dsh_probe.py` 核对；该探针的发现顺序只覆盖 DSH 视角，
+WorkBuddy 的实际加载路径按 [WorkBuddy适配](adapters/workbuddy.md) 核实。
+缺少受支持浏览器通道时写明缺口和需要启用的能力，不宣称实战通过。
 兼容状态见 [验证说明](references/validation.md)，本机来源与已有资料位置见 `local/`。
 
 旧技能保持独立。本版失败时保存自身状态，核对平台是否已发生动作，再按

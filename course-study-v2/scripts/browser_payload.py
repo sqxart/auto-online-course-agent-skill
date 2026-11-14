@@ -18,13 +18,44 @@ def build_payload(kind, scope):
     return f"(body, options) => ({source})(body.ownerDocument, options || {{}})\n"
 
 
+OPTIONS_PLACEHOLDER = '{"platform": "chaoxing", "scope": {"account_alias": "<alias>"}}'
+
+
+def build_bu_call(kind, scope):
+    """Return a paste-ready bu.js call snippet; this never opens a browser."""
+    payload = build_payload(kind, scope).rstrip("\n")
+    if scope == "page":
+        return (
+            "# Paste into a computer_use_tool(plane=\"bu\") cell; no browser connection is made here.\n"
+            "import json\n"
+            "payload = \"\"\"" + payload + "\"\"\"\n"
+            "options = " + OPTIONS_PLACEHOLDER + "\n"
+            "bu.js(\"(\" + payload + \")(\" + json.dumps(options, ensure_ascii=False) + \")\")\n"
+        )
+    return (
+        "# Paste into a computer_use_tool(plane=\"bu\") cell; body is a same-origin JS element.\n"
+        "import json\n"
+        "payload = \"\"\"" + payload + "\"\"\"\n"
+        "options = " + OPTIONS_PLACEHOLDER + "\n"
+        "bu.js(\"(\" + payload + \")(document.querySelector(\\\"<BODY_SELECTOR>\\\"), \"\n"
+        "       + json.dumps(options, ensure_ascii=False) + \")\")\n"
+    )
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("kind", choices=COLLECTORS)
     parser.add_argument("--scope", choices=("page", "element"), required=True)
-    parser.add_argument("--out", required=True, help="New output file; existing files are never replaced")
+    parser.add_argument("--out", help="New output file; existing files are never replaced")
+    parser.add_argument("--emit-bu-call", action="store_true",
+                        help="Print a paste-ready bu.js call snippet with an inline option placeholder; no browser connection")
     args = parser.parse_args(argv)
     try:
+        if args.emit_bu_call:
+            print(build_bu_call(args.kind, args.scope), end="")
+            return 0
+        if not args.out:
+            raise ValueError("--out is required unless --emit-bu-call is used")
         output = Path(args.out).expanduser().resolve()
         if output == ROOT or output.exists():
             raise ValueError("Refusing to overwrite an existing file or directory")

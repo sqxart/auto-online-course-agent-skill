@@ -1,6 +1,6 @@
 # 智慧树 AI 教学中心（Polymas）作业
 
-适用于 `hike-teaching-center.polymas.com` 的智能辅导与作业。具体浏览器操作先读当前 harness 的 adapter；个人课程、班级与 ID 从 `local/homework-profile.md` 读取。本文归纳旧作业 skill 的 ZCode 平台机制，**新版 ZCode/Codex 尚未对此平台实战验收**。
+适用于 `hike-teaching-center.polymas.com` 的智能辅导与作业。具体浏览器操作先读当前 harness 的 adapter；个人课程、班级与 ID 从 `local/homework-profile.md` 读取。本文件来源是旧作业 skill 的 2026-10-05/06 ZCode 实战，**新版 ZCode/Codex 尚未对此平台实战验收**。
 
 ## 登录与入口
 

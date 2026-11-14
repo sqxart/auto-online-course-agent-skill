@@ -417,6 +417,46 @@ def render_option(option, option_index, fonts, output, prefix, width):
     return result
 
 
+def render_composite(question_number, item, output, prefix, fonts):
+    """Stack one question's rendered lines into one vertical image (opt-in).
+
+    The per-line PNGs are reused unchanged; a header and option-label strips
+    are drawn with the normal font. Default per-line output is not affected.
+    """
+    from PIL import Image, ImageDraw
+
+    normal_font = fonts["normal"]["pillow"]
+
+    def text_strip(text):
+        probe = ImageDraw.Draw(Image.new("RGB", (4, 4)))
+        bbox = probe.textbbox((0, 0), text, font=normal_font)
+        width = max(bbox[2] - bbox[0] + 24, 48)
+        height = max(bbox[3] - bbox[1] + 16, 40)
+        strip = Image.new("RGB", (width, height), "white")
+        ImageDraw.Draw(strip).text((12, 8), text, font=normal_font, fill="black")
+        return strip
+
+    strips = [text_strip("第 %d 题" % question_number)]
+    for line in item["stem"]["lines"]:
+        strips.append(Image.open(output / line["image"]))
+    for option in item["options"]:
+        strips.append(text_strip("选项 " + option["label"]))
+        for line in option["content"]["lines"]:
+            strips.append(Image.open(output / line["image"]))
+
+    margin, gap = 20, 8
+    width = max(im.width for im in strips) + 2 * margin
+    height = sum(im.height for im in strips) + gap * (len(strips) - 1) + 2 * margin
+    canvas = Image.new("RGB", (width, height), "white")
+    y = margin
+    for im in strips:
+        canvas.paste(im, (margin, y))
+        y += im.height + gap
+    filename = f"{prefix}-composite.png"
+    canvas.save(output / filename)
+    return {"image": filename, "width": width, "height": height, "strip_count": len(strips)}
+
+
 def check_output(output, identity):
     if output.exists() and not output.is_dir():
         raise ReaderError("--out must be a directory.", path=str(output))
@@ -566,6 +606,8 @@ def run(args):
             item = {"id": question["id"], "input_index": index, "stem": stem, "options": options, "images": images,
                     "warnings": question.get("warnings", []), "review_reasons": reasons,
                     "needs_review": bool(reasons) or stem["needs_review"]}
+            if getattr(args, "composite", None) == "per-question":
+                item["composite"] = render_composite(index + 1, item, output, prefix, fonts)
             result["questions"].append(item)
         result["needs_review"] = bool(result["warnings"]) or any(question["needs_review"] for question in result["questions"])
         result_path = output / "result.json"
@@ -604,6 +646,8 @@ def main(argv=None):
         sub.add_argument("--normal-font", help="Local regular Chinese font; relative to the current working directory")
         sub.add_argument("--fallback-missing-glyphs", action="store_true",
                          help="Opt in to normal-font fallback for glyphs absent from a captured subset; retain review warnings")
+        sub.add_argument("--composite", choices=["per-question"], default=None,
+                         help="Also emit one vertical composite image per question; per-line output and default behavior are unchanged")
         sub.add_argument("--font-size", type=int, default=38)
         sub.add_argument("--max-width", type=int, default=1440, help="Maximum target line width in pixels, including margins")
         sub.add_argument("--confidence-threshold", type=float, default=0.90, help="Flag OCR below this confidence; OCR still requires visual review")
