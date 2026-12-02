@@ -1,10 +1,21 @@
 # mooc-agent-skill
 
+## 按课程平台安装
+
+| 你的课程 | 技能 | 用法示例 |
+| --- | --- | --- |
+| 中国大学 MOOC、学校云 SPOC | [mooc-study](skills/mooc-study/SKILL.md) | “核对这门课的课件目录，列出已完成和待学的小节。” |
+| 学习通、超星 | [chaoxing-study](skills/chaoxing-study/SKILL.md) | “把这门课的已批阅测验整理成复习卡，保留平台给出的正确答案。” |
+
+从[平台技能发布页](https://github.com/sqxart/auto-online-course-agent-skill/releases/tag/platform-skills-2026-12-02)下载对应的 ZIP，将其中的同名文件夹放进宿主的技能目录。也可以从本仓库的 `skills/` 复制该文件夹。在使用 `~/.agents/skills` 的宿主中，安装后的入口分别是 `~/.agents/skills/mooc-study/SKILL.md` 和 `~/.agents/skills/chaoxing-study/SKILL.md`。新开会话，按技能名调用即可。在线巡检需要当前宿主提供浏览器通道和自己的课程登录态。已有字幕或已批阅材料可以直接在本地整理。
+
+## 旧版 Runner
+
 > 安全优先、可断点续跑、由 AI agent 监督的 MOOC（超星学习通、中国大学MOOC）任务点完成工具。
 > 核心卖点不是"刷得快"，而是"刷得稳"：真实播放、风控感知、异常才叫人；
 > **默认无头 Runner，不占用你的电脑；登录自适应（凭据登录前获取、通道自动降级）。**
 
-## 新版独立技能 course-study-v2
+### 早期独立预览版 course-study-v2
 
 本仓库同时收录 [course-study-v2](course-study-v2/README.md)，版本 **2.0.0-preview.10**。
 新版包含 Codex/ZCode/DSH 适配、任务巡检与断点恢复、混淆字体读题、作业取题与交付工具、媒体与弹题守卫、独立安装及隐私导出。

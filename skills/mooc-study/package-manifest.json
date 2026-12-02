@@ -1,0 +1,32 @@
+{
+  "skill": "mooc-study",
+  "files": {
+    "LICENSE": "0d427957346998e89c8e52b102c2755ced3f98cd5980df46756ebbfd65aee660",
+    "adapters/codex.md": "8164d5381b2a7509afbbea30340463c134613e2b56fce8dc4aac68c580aa317d",
+    "adapters/deepseek.md": "c5866c601ea647c2693db8a1335345e47283992d7b2ecc522b24d000631b79a5",
+    "adapters/doubao.md": "10389db954d5e9505ea9172c98d489eed2052b3dec84c2d8ec471825ae913b20",
+    "adapters/trae.md": "819e87c57a8e0da1385d7816841e4191d77bd6eadb8af752d212f7fe3fde0187",
+    "adapters/workbuddy.md": "dd51cd1d39cccb1ec288cc72b9a70e663265186c6b9bbd58cadb3d1e401f12cf",
+    "adapters/zcode.md": "96409e1d49b26a41fe58fcfec1cfdf9a8a49200e2bafd617db7b8772bbbe35e4",
+    "references/hosts.md": "86567f336ccba413a847b4121b49ed670a59e2c5518fe9aba6be8e770c433b70",
+    "references/state.md": "8d6c2df81ad2e008ae5df1df81758d46e3acbfea7bb2e3ad1429704a772e63d0",
+    "references/study-materials.md": "a8e849f5d885a6a8c1b3d5ad0fb92bc7a8314d50584c55d69e749292c1462ef7",
+    "references/transcription.md": "0d1862c5fb7c81dfacb717c07c87ca149c51d66aedb987634455d128463ee027",
+    "references/course-flow.md": "f4bdc4975e53474fc43ccf78592bb5c100ceb9f9dc7f9842ffd906db79d28a5c",
+    "references/validation.md": "3bb6b0224eaaf4893d2e239cff17409b888c6ca37d4f480fc78cd2068059d3cb",
+    "references/tool-data.md": "4a60ce4ca9057dbf239768b15516c7b63ddbdb113566bd696444316508cde80b",
+    "scripts/study_materials.py": "e8fc3185d01785c94bee92a8905d06f499b220be282887f66a3149f218f22ffa",
+    "scripts/subtitle_evidence.py": "096254f3d3c34fe194a5a11c5f4f90aa36afd34c9abc7dd28ee567e8ec12c521",
+    "scripts/transcribe_media.py": "1c26a420049c9147abe41665a858d89e2eb3cc4aaef626981f50a8b892905047",
+    "scripts/collect_task_list.js": "1d96c0464f7c984677f92f3fac53dc75f15abda11a2dca39f4978e025f3a35d9",
+    "scripts/inspect_tasks.py": "517ba3245bb3b3b213608a4e08b31fc1016aba5833495f6bc14901fe3ff2f272",
+    "scripts/browser_payload.py": "1fd8f7758a9d648941d6754206979c64b1fa4bba5dfb0ebdfffadefaa90ceeb4",
+    "scripts/collect_questions.js": "833d5031a346877fc41f18e869f4ee8e0a9cce546035f4774ca6f2b66650aceb",
+    "scripts/sync_context.py": "b5b0c6808389ea594f9fa3ca3e4b188ef209a1282b313fcf70404407bdc959d9",
+    "scripts/official_seek.mjs": "9a4acc84e5791a9e7dd3e64de68e40ce83e518798325409d409ba09543afa064",
+    "SKILL.md": "dce27cfcef7ddca2fe0679e580db73cf74b55108026103129c9ad31019b64673",
+    "references/mooc-course.md": "63d486f979019abd4a7e8663013cf74a1315944a236d5a4d9bc7f138a84f3729",
+    "references/legacy-runner.md": "235e8410f19f3ee21ba8564b9a747deeddd11f80931c11b526a12c04612b58fa",
+    "scripts/resume_icourse163.py": "9a294d67e56628edae9a0ee63f9db1b6e80849e1cc93958b7ccc692d35c88dfe"
+  }
+}
